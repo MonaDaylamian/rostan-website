@@ -48,16 +48,18 @@
   <section class="section shell contact" id="contact" aria-labelledby="contact-title">
     <div class="contact-intro"><p class="eyebrow">در ارتباط باشیم</p><h2 id="contact-title">از یک گفت‌وگو<br>شروع کنیم.</h2><p>برای استعلام محصولات، پیشنهاد همکاری یا پرسش درباره رُستن با ما تماس بگیرید.</p></div>
     <div class="form-card"><h3>پیام شما</h3><p id="form-note">پیام خود را برای ما بفرستید. در اسرع وقت با شما تماس خواهیم گرفت.</p>
-      <form id="contact-form" aria-describedby="form-note form-privacy" method="post" data-endpoint="@@FORMSPREE_ENDPOINT@@">
-        <fieldset disabled id="contact-fields">
+      <form id="contact-form" aria-describedby="form-note form-privacy" name="rostan-contact" method="post" data-netlify="true" netlify-honeypot="bot-field" data-form-enabled="@@FORM_ENABLED@@">
+        <input type="hidden" name="form-name" value="rostan-contact">
+        <p hidden><label for="bot-field">این قسمت را خالی بگذارید</label><input id="bot-field" name="bot-field" autocomplete="off" tabindex="-1"></p>
+        <fieldset id="contact-fields"@@FORM_DISABLED@@>
           <label for="name">نام و نام خانوادگی</label><input id="name" name="name" autocomplete="name" required maxlength="100">
           <label for="phone">شماره تماس یا ایمیل</label><input id="phone" name="reply" dir="auto" maxlength="120" required autocomplete="off">
           <label for="topic">موضوع</label><select id="topic" name="topic"><option>استعلام محصولات</option><option>همکاری تجاری</option><option>سؤال یا پیشنهاد</option></select>
           <label for="message">پیام</label><textarea id="message" name="message" rows="4" required maxlength="1500"></textarea>
-          <p id="form-privacy" class="fineprint">اطلاعات فرم برای پاسخ به پیام شما از طریق سرویس Formspree پردازش می‌شود.</p>
+          <p id="form-privacy" class="fineprint">اطلاعات شما برای بررسی و پاسخ به پیام‌تان استفاده می‌شود.</p>
           <div class="actions"><button class="button primary" type="submit">ارسال پیام <span aria-hidden="true">←</span></button></div>
         </fieldset><p id="form-status" role="status" aria-live="polite"></p>
-      </form><noscript><p>برای ارسال پیام، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+      </form><noscript><p>برای تجربه کامل فرم و نمایش پیام نتیجه به فارسی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
     </div>
   </section>
 </main>

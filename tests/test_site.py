@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -16,7 +17,8 @@ class Page(HTMLParser):
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        subprocess.run([sys.executable,str(ROOT/'scripts/build.py')],check=True)
+        subprocess.run([sys.executable,str(ROOT/'scripts/build.py')],check=True,
+                       env={**os.environ,'NETLIFY':'false','CONTEXT':'dev'})
         cls.dist=ROOT/'dist'; cls.html=(cls.dist/'index.html').read_text(); cls.page=Page(); cls.page.feed(cls.html)
         cls.data=json.loads((ROOT/'content/site.json').read_text())
     def test_persian_rtl(self):
@@ -37,19 +39,51 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(products),len(self.data['products']))
         self.assertEqual({a['data-category'] for a in products},{'fresh','range'})
     def test_form_has_labels_and_safe_submission(self):
-        ids={a['id'] for t,a in self.page.tags if t in {'input','select','textarea'}}
+        ids={a['id'] for t,a in self.page.tags if t in {'input','select','textarea'} and a.get('type')!='hidden'}
         labels={a['for'] for t,a in self.page.tags if t=='label'}
         self.assertEqual(ids,labels)
         self.assertTrue(any(t=='fieldset' and 'disabled' in a for t,a in self.page.tags))
         form = next(a for t,a in self.page.tags if t=='form')
-        self.assertEqual(form['data-endpoint'],self.data['formspree_endpoint'])
+        self.assertEqual(form['name'],'rostan-contact')
+        self.assertEqual(form['data-netlify'],'true')
+        self.assertEqual(form['netlify-honeypot'],'bot-field')
+        self.assertEqual(form['data-form-enabled'],'false')
         self.assertEqual(form['method'],'post')
         self.assertNotIn('action',form)
+        self.assertNotIn('formspree_endpoint',self.data)
+        inputs={a.get('name'):a for t,a in self.page.tags if t in {'input','select','textarea'}}
+        self.assertEqual(set(inputs),{'form-name','bot-field','name','reply','topic','message'})
+        self.assertEqual(inputs['form-name']['value'],form['name'])
         self.assertEqual(sum(t=='button' and a.get('type')=='submit' for t,a in self.page.tags),1)
         js=(self.dist/'assets/app.js').read_text()
         self.assertIn('if (!configured)',js)
-        self.assertIn('fetch(endpoint',js)
+        self.assertIn("fetch('/',",js)
+        self.assertIn('application/x-www-form-urlencoded',js)
+        self.assertIn('new URLSearchParams(new FormData(form))',js)
+        self.assertNotIn('formspree',js.lower())
         self.assertNotIn('mailto:',js)
+    def test_netlify_production_and_preview_modes(self):
+        try:
+            for context,enabled in [('production',True),('deploy-preview',False),('branch-deploy',False)]:
+                with self.subTest(context=context):
+                    subprocess.run([sys.executable,str(ROOT/'scripts/build.py')],check=True,
+                                   env={**os.environ,'NETLIFY':'true','CONTEXT':context})
+                    page=Page(); page.feed((self.dist/'index.html').read_text())
+                    form=next(a for t,a in page.tags if t=='form')
+                    fieldset=next(a for t,a in page.tags if t=='fieldset')
+                    self.assertEqual(form['data-form-enabled'],str(enabled).lower())
+                    self.assertEqual('disabled' not in fieldset,enabled)
+                    self.assertEqual(form['data-netlify'],'true')
+        finally:
+            subprocess.run([sys.executable,str(ROOT/'scripts/build.py')],check=True,
+                           env={**os.environ,'NETLIFY':'false','CONTEXT':'dev'})
+    def test_contact_copy_is_clean(self):
+        self.assertNotIn('formspree', self.html.lower())
+        self.assertIn('اطلاعات شما برای بررسی و پاسخ به پیام‌تان استفاده می‌شود.', self.html)
+        js = (self.dist/'assets/app.js').read_text(encoding='utf-8')
+        self.assertNotIn('ارسال پیام در نسخه آزمایشی هنوز فعال نشده است.', js)
+        self.assertNotIn('formspree', js.lower())
+        self.assertIn('if (!configured)', js)
     def test_requested_copy_and_contact_cleanup(self):
         for phrase in ('مطابق توضیحات تولیدکننده','طبق روش اعلام‌شده تولیدکننده','گونه‌های معرفی‌شده در کاتالوگ','لطفاً اطلاعات حساس یا پزشکی','باز کردن پیش‌نویس ایمیل','کپی متن پیام','mailto:','tel:','contact-links'):
             self.assertNotIn(phrase,self.html)

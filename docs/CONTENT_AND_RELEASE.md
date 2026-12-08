@@ -34,13 +34,17 @@
 - Browser integration attempted with Chromium/Playwright on localhost; navigation blocked by the execution environment (`ERR_BLOCKED_BY_ADMINISTRATOR`). Desktop and mobile rendering, filters, menu and form behavior therefore need real-browser verification. No assertion of full accessibility or measured performance.
 - No production hosting, actual email sending, GitHub workflow execution or access from Tehran verified.
 
+## v0.1.2 Netlify migration
+
+The original verification above is historical. New tests cover the Netlify HTML contract and production/preview build modes. Actual Netlify detection, production submission, email delivery and Tehran accessibility require deployment verification.
+
 ## Local acceptance checklist
 
 - [ ] Open the site at desktop, tablet and phone widths (including 320–390 px). Check Persian alignment, font, wrapping, images, menus, focus and contrast.
 - [ ] Select each catalogue filter; verify 7/1/6 visible product cards. Reset to all.
 - [ ] Select a product enquiry and verify the form topic and prefill; existing typed messages should remain intact.
-- [ ] Submit an empty form and verify validation. With the empty endpoint, verify that no submission occurs. After setting the dedicated Formspree endpoint, submit a harmless test and verify dashboard receipt and email delivery. Verify the error state and preservation of entered data.
-- [ ] Verify the Formspree recipient and provider eligibility, privacy obligations and access from Tehran. Direct business contact details have been removed from the website and source configuration.
+- [ ] Submit an empty form and verify validation. In local and preview builds, verify no submission occurs via JavaScript. After enabling Netlify form detection and redeploying, verify the `rostan-contact` form is listed. Submit a harmless production test and verify dashboard receipt and email delivery. Verify error handling and preservation of entered data.
+- [ ] Verify the Netlify notification recipient and provider eligibility, privacy obligations and access from Tehran. Direct business contact details have been removed from the website and source configuration.
 - [ ] Approve the product range, founder story, production statements, photographic rights, product availability and food claims with the owner.
 - [ ] Confirm intended website domain, provider's commercial-use terms, applicable privacy obligations and access from Tehran. Add SEO canonical/OG URL and sitemap once the domain is final.
 - [ ] After hosting approval, configure deployment and confirm HTTPS, direct links, mobile usability and access from different Iranian networks.

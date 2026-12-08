@@ -22,9 +22,7 @@ const fields = document.querySelector('#contact-fields');
 const status = document.querySelector('#form-status');
 fields.disabled = false;
 const submitButton = form.querySelector('button[type="submit"]');
-const endpoint = form.dataset.endpoint;
-const configured = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint);
-if (!configured) status.textContent = 'ارسال پیام در نسخه آزمایشی هنوز فعال نشده است.';
+const configured = form.dataset.formEnabled === 'true';
 const requiredFields = [form.elements.name, form.elements.reply, form.elements.message];
 requiredFields.forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
 form.addEventListener('submit', async event => {
@@ -32,8 +30,8 @@ form.addEventListener('submit', async event => {
   if (submitButton.disabled) return;
   requiredFields.forEach(field => field.setCustomValidity(field.value.trim() ? '' : 'لطفاً این قسمت را کامل کنید.'));
   if (!form.reportValidity()) return;
-  if (!configured) { status.textContent = 'ارسال پیام هنوز فعال نشده است. هیچ اطلاعاتی ارسال نشد.'; return; }
-  const payload = new FormData(form);
+  if (!configured) { status.textContent = 'ارسال پیام در این محیط امکان‌پذیر نیست.'; return; }
+  const payload = new URLSearchParams(new FormData(form));
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
   submitButton.disabled = true;
@@ -41,13 +39,11 @@ form.addEventListener('submit', async event => {
   form.setAttribute('aria-busy', 'true');
   status.textContent = 'در حال ارسال پیام…';
   try {
-    const response = await fetch(endpoint, {method: 'POST', body: payload, headers: {'Accept': 'application/json'}, signal: controller.signal, credentials: 'omit'});
+    const response = await fetch('/', {method: 'POST', body: payload.toString(), headers: {'Content-Type': 'application/x-www-form-urlencoded'}, signal: controller.signal, credentials: 'same-origin'});
     if (!response.ok) {
       status.textContent = response.status === 429 ? 'تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.' : 'ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید.';
       return;
     }
-    const result = await response.json();
-    if (result.ok !== true) { status.textContent = 'دریافت پیام تأیید نشد. لطفاً بعداً دوباره تلاش کنید.'; return; }
     form.reset();
     status.textContent = 'پیام شما با موفقیت ثبت شد. از همراهی شما سپاسگزاریم.';
   } catch {
