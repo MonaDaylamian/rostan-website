@@ -1,0 +1,71 @@
+{
+  "brand": "رُستن",
+  "location": "تهران، ایران",
+  "tagline": "Nature, decoded by science.",
+  "products": [
+    {
+      "id": "microgreens",
+      "category": "fresh",
+      "name": "میکروگرین‌های تازه",
+      "english": "Fresh microgreens",
+      "description": "برگ‌های جوان و رنگارنگ برای افزودن طعم، بافت و تازگی به وعده‌های روزانه.",
+      "image": "microgreens.webp",
+      "status": "استعلام تنوع و موجودی"
+    },
+    {
+      "id": "powders",
+      "category": "range",
+      "name": "پودرها و چاشنی‌ها",
+      "english": "Powders & sprinkles",
+      "description": "ایده‌هایی برای استفاده آسان‌تر از میکروگرین‌ها در نوشیدنی‌ها، سوپ‌ها و غذاها؛ از جمله Green Sprinkle و Sport Mix.",
+      "image": "powders.webp",
+      "status": "معرفی در کاتالوگ"
+    },
+    {
+      "id": "pesto",
+      "category": "range",
+      "name": "پستوهای رُستن",
+      "english": "Pesto",
+      "description": "ترکیب طعم‌های آشنا با سبزیجات منتخب؛ برای نان، پاستا و آشپزی خلاقانه.",
+      "image": "pesto.webp",
+      "status": "معرفی در کاتالوگ"
+    },
+    {
+      "id": "hummus",
+      "category": "range",
+      "name": "حمص‌های رُستن",
+      "english": "Hummus",
+      "description": "نگاهی تازه به یک غذای محبوب، با ترکیب‌های متنوع و رنگ‌های الهام‌گرفته از طبیعت.",
+      "image": "hummus.webp",
+      "status": "معرفی در کاتالوگ"
+    },
+    {
+      "id": "crackers",
+      "category": "range",
+      "name": "نان، گراسینی و کراکر",
+      "english": "Bread & crackers",
+      "description": "ایده‌هایی برای میان‌وعده و همراهی با حمص، پستو و سایر غذاها.",
+      "image": "crackers.webp",
+      "status": "معرفی در کاتالوگ"
+    },
+    {
+      "id": "energy",
+      "category": "range",
+      "name": "توپک‌های انرژی",
+      "english": "Energy bites",
+      "description": "میان‌وعده‌هایی با الهام از زندگی پویا، ترکیب مواد اولیه گیاهی و مغزها.",
+      "image": "energy.webp",
+      "status": "معرفی در کاتالوگ"
+    },
+    {
+      "id": "fruit",
+      "category": "range",
+      "name": "میوه‌های خشک با میکروگرین",
+      "english": "Dried fruit",
+      "description": "ایده‌ای برای میان‌وعده‌های روزمره با ترکیب میوه‌های خشک و میکروگرین.",
+      "image": "fruit.webp",
+      "status": "معرفی در کاتالوگ"
+    }
+  ],
+  "formspree_endpoint": ""
+}
