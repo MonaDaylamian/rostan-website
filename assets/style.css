@@ -8,3 +8,50 @@ html:not(.js) .filters,html:not(.js) .menu-toggle{display:none}
 .product-card[data-category="range"] .product-image img{object-fit:cover;object-position:center 48%}
 .product-card[data-category="range"] .product-image{background:#f3ede7}
 #product-powders .product-image img{object-position:center 73%}
+
+/* v0.1.3: product families and dedicated microgreens guide */
+.product-variants{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:4px;color:var(--ink);font-size:13px}
+.product-variants li{display:flex;align-items:baseline;gap:9px;line-height:1.75}
+.product-variants li::before{content:"";width:5px;height:5px;background:#76934c;border-radius:50%;flex:none;align-self:center}
+.product-typography{background:var(--sage)!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:var(--forest);text-align:center;padding:24px}
+.product-typography span:first-child{font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.product-typography b{font-size:44px;line-height:1.5}.product-typography span:last-child{font-size:13px}
+.life-card{padding:24px;min-height:185px}.story .quote{margin-block:18px 12px}
+
+.micro-jump{background:var(--sage);border-block:1px solid var(--line)}.micro-jump nav{display:flex;gap:12px 24px;flex-wrap:wrap;padding-block:20px;align-items:center;font-size:13px;font-weight:700}.micro-jump a:hover,.micro-jump a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+.nav-wrap nav a[aria-current="page"]{color:var(--green);text-decoration:underline;text-underline-offset:6px}
+.micro-info-grid,.variety-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.variety-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.micro-info,.variety-card{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:24px;min-width:0}.micro-info h3,.variety-card h3{font-size:19px;margin-bottom:9px}.micro-info p,.variety-card p:not(.english){color:var(--muted);font-size:14px;line-height:1.85}.variety-card{border-top:3px solid #8da568}.variety-card .nutrition{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.variety-card .english{text-align:right}.powder-grid{margin-top:32px;grid-template-columns:repeat(3,minmax(0,1fr))}.seasoning-grid{margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}.powder-photo img{object-fit:contain;background:#f3ede7}.research{margin-top:30px;border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);font-size:13px}.research summary{cursor:pointer;font-weight:700;color:var(--forest)}.research p{margin-top:12px}.research a{text-decoration:underline;text-underline-offset:3px}.research ul{padding-inline-start:22px}
+@media(max-width:1000px){.variety-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.micro-info-grid,.variety-grid{grid-template-columns:1fr}.micro-jump nav{gap:8px 18px}.micro-info,.variety-card{padding:20px}.product-typography b{font-size:36px}}
+
+/* Contextual lifestyle icons, microgreens guide */
+.daily-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--sage);color:var(--forest);margin-bottom:16px;border:1px solid var(--line)}.daily-icon svg{width:26px;height:26px;display:block}
+
+/* v0.1.5: consistent original photography for fresh microgreens. */
+.variety-card.fresh-card{padding:0;overflow:hidden;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.variety-photo{margin:0;background:#f7f4eb;aspect-ratio:1/1;overflow:hidden}
+.variety-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fresh-card .variety-body{padding:20px;flex:1}
+@media(max-width:680px){.fresh-card .variety-body{padding:18px}.variety-photo{max-height:360px}.variety-photo img{object-fit:contain;object-position:left center}}
+
+/* v0.1.10 — Split Botanical (approved concept 09). Microgreens page only. */
+.micro-hero-refined{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:0;align-items:center;background:var(--forest);border:0;border-radius:24px;padding:0;overflow:hidden;margin-block:24px;min-height:0;box-shadow:none}
+.micro-hero-copy{min-width:0;padding:45px 40px;display:flex;flex-direction:column;justify-content:center}
+.micro-hero-copy .eyebrow{font-size:clamp(22px,2.4vw,32px);line-height:1.55;letter-spacing:-.03em;align-items:center;font-weight:800;margin-bottom:12px;color:var(--lime)}
+.micro-hero-copy .eyebrow .dot{width:9px;height:9px}
+.micro-hero-copy .lead{font-size:18px;line-height:2;max-width:460px;margin-top:8px;color:#f0f3e7}
+.micro-hero-refined .actions{margin-top:24px}
+.micro-hero-refined .secondary{color:#f5f7ed;border-color:#b6cba8}
+.micro-hero-refined .secondary:hover{background:#31513a}
+.micro-hero-refined a:focus-visible{outline-color:var(--lime)}
+.micro-hero-visual{border:0;box-shadow:none;border-radius:0 0 110px 0;aspect-ratio:1.2;background:var(--forest);align-self:stretch}
+.micro-hero-visual>img{object-position:center 70%}
+@media(max-width:740px){
+ .micro-hero-refined{grid-template-columns:minmax(0,1fr)}
+ .micro-hero-copy{order:2;padding:24px 20px}
+ .micro-hero-copy .lead{font-size:16px;max-width:none}
+ .micro-hero-copy .eyebrow{font-size:24px}
+ .micro-hero-visual{order:1;aspect-ratio:1.15;border-radius:0 0 80px 0}
+}
+@media(max-width:390px){.micro-hero-refined .actions{display:grid;grid-template-columns:1fr;gap:10px}.micro-hero-refined .actions .button{width:100%}}

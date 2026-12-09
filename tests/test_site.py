@@ -25,15 +25,26 @@ class SiteTests(unittest.TestCase):
         self.assertIn(('html',{'lang':'fa-IR','dir':'rtl'}),self.page.tags)
         self.assertEqual(sum(t=='h1' for t,a in self.page.tags),1)
     def test_links_and_images(self):
-        ids=[a['id'] for t,a in self.page.tags if 'id' in a]; self.assertEqual(len(ids),len(set(ids)))
-        for t,a in self.page.tags:
-            if t=='img': self.assertIn('alt',a)
-            for k in ('href','src'):
-                if k not in a: continue
-                v=a[k]; u=urlsplit(v)
-                if u.scheme: self.assertIn(u.scheme,('mailto','tel')); continue
-                if u.fragment: self.assertIn(u.fragment,ids)
-                if u.path: self.assertTrue((self.dist/u.path).is_file(),v); self.assertFalse(u.path.startswith('/'))
+        pages={}
+        for file in self.dist.glob('*.html'):
+            page=Page(); page.feed(file.read_text(encoding='utf-8')); pages[file.name]=page
+            ids=[a['id'] for t,a in page.tags if 'id' in a]; self.assertEqual(len(ids),len(set(ids)))
+            self.assertIn(('html',{'lang':'fa-IR','dir':'rtl'}),page.tags)
+            self.assertEqual(sum(t=='h1' for t,a in page.tags),1)
+        for filename,page in pages.items():
+            for t,a in page.tags:
+                if t=='img': self.assertIn('alt',a)
+                for k in ('href','src'):
+                    if k not in a: continue
+                    v=a[k]; u=urlsplit(v)
+                    if u.scheme:
+                        self.assertEqual(t,'a'); self.assertEqual(u.scheme,'https')
+                        self.assertIn(u.netloc,{'pubmed.ncbi.nlm.nih.gov','doi.org'}); continue
+                    self.assertFalse(u.netloc); self.assertFalse(u.path.startswith('/'))
+                    if u.path: self.assertTrue((self.dist/u.path).is_file(),v)
+                    if u.fragment:
+                        target=pages[u.path or filename]
+                        self.assertIn(u.fragment,{attrs['id'] for tag,attrs in target.tags if 'id' in attrs},v)
     def test_catalogue(self):
         products=[a for t,a in self.page.tags if 'product-card' in a.get('class','').split()]
         self.assertEqual(len(products),len(self.data['products']))
@@ -93,10 +104,85 @@ class SiteTests(unittest.TestCase):
         self.assertLess(self.html.index('id="contact-title"'),self.html.index('id="contact-form"'))
     def test_public_artifacts(self):
         self.assertNotRegex(self.html,r'@@[A-Z_]+@@')
-        self.assertEqual({p.name for p in self.dist.iterdir()},{'index.html','assets','.nojekyll'})
+        self.assertEqual({p.name for p in self.dist.iterdir()},{'index.html','microgreens.html','assets','.nojekyll'})
         self.assertTrue(all(p.suffix in {'.html','.css','.js','.webp','.svg',''} for p in self.dist.rglob('*') if p.is_file()))
+        self.assertTrue((self.dist/'assets/images/microgreens-banner.webp').is_file())
+    def test_expanded_catalogue_and_copy(self):
+        self.assertEqual(len(self.data['products']),7)
+        self.assertEqual(sum(len(x.get('variants',[])) for x in self.data['products']),28)
+        for item in self.data['products']:
+            for variant in item.get('variants',[]): self.assertIn(variant,self.html)
+        self.assertNotIn('معرفی در کاتالوگ',self.html)
+        self.assertNotIn('کشت عمودی · تصویر کاتالوگ',self.html)
+        self.assertIn('Vertical Farming',self.html)
+        self.assertLess(self.html.index('«از قدرت جوانه‌ها تا سلامت پایدار»'),self.html.index('داستان رُستن از یک تجربه'))
+        self.assertNotIn('class="life-icon"',self.html)
+        js=(self.dist/'assets/app.js').read_text(encoding='utf-8')
+        self.assertNotIn('سلام، لطفاً درباره',js)
+        self.assertNotIn('form.elements.message.value =',js)
+        self.assertIn('if (form) {',js)
+    def test_microgreens_page(self):
+        html=(self.dist/'microgreens.html').read_text(encoding='utf-8'); page=Page(); page.feed(html)
+        self.assertEqual(sum(t=='article' and a.get('id','').startswith('fresh-') for t,a in page.tags),8)
+        self.assertEqual(sum(t=='article' and a.get('id','').startswith('powder-') for t,a in page.tags),5)
+        for row in self.data['microgreens']+self.data['powders']: self.assertIn(row[1],html)
+        self.assertFalse(any(t=='form' for t,a in page.tags))
+        self.assertIn('href="microgreens.html">اطلاعات بیشتر',self.html)
+        self.assertNotIn('href="microgreens.html#fresh-varieties"',self.html)
+        self.assertIn('href="microgreens.html#powders"',self.html)
+        self.assertNotRegex(html,r'@@[A-Z_]+@@')
+        self.assertIn('class="hero shell micro-hero micro-hero-refined"', html)
+        self.assertIn('assets/images/microgreens-banner.webp', html)
+        self.assertNotIn('کوچک در اندازه', html)
+        self.assertIn('فراتر از یک عنصر تزئینی؛ دنیایی از طعم، رنگ، بافت و ترکیبات گیاهی برای انتخاب‌های آگاهانه در زندگی روزمره.', html)
+    def test_requested_guide_refinements(self):
+        micro=(self.dist/'microgreens.html').read_text(encoding='utf-8')
+        combined=self.html+micro
+        for phrase in ('نان‌های پروتئینی رُستن','product-protein-bread','Green Sprinkle','Sport Mix','انواع تازه','مقدار مصرف، ترکیبات، شرایط نگهداری و آلرژن‌ها را طبق برچسب هر محصول رعایت کنید. ارزش غذایی دقیق پودرها نیازمند آزمون محصول نهایی است.','از آفتابگردان و نخودفرنگی تا بروکلی، ریحان و سویا؛ شناخت ویژگی‌های هر گونه به انتخاب آگاهانه کمک می‌کند.','شرایط نگهداری و تاریخ مصرف را بر اساس برچسب هر محصول رعایت کنید.'):
+            self.assertNotIn(phrase,combined)
+        self.assertIn('href="#fresh-varieties">مایکروگرین های ما</a>',micro)
+        daily=micro.split('id="daily"',1)[1]
+        self.assertEqual(daily.count('class="daily-icon"'),3)
+        self.assertEqual(daily.count('<svg '),3)
+        self.assertIn('حاوی سویا (آلرژن)',micro)
+        self.assertIn('نه آزمون آزمایشگاهی محصولات رُستن',micro)
+    def test_original_variety_photos(self):
+        micro=(self.dist/'microgreens.html').read_text(encoding='utf-8')
+        page=Page(); page.feed(micro)
+        images=[a for t,a in page.tags if t=='img' and a.get('src','').startswith('assets/images/varieties/')]
+        expected={f'assets/images/varieties/{row[0]}.webp' for row in self.data['microgreens']}
+        self.assertEqual(len(images),8)
+        self.assertEqual({a['src'] for a in images},expected)
+        for a in images:
+            self.assertEqual((a['width'],a['height']),('720','720'))
+            self.assertEqual(a['loading'],'lazy')
+            self.assertTrue(a['alt'])
+            data=(self.dist/a['src']).read_bytes()
+            self.assertEqual(data[:4],b'RIFF')
+            self.assertEqual(data[8:12],b'WEBP')
+        for ident,*_ in self.data['microgreens']:
+            card=micro.split(f'id="fresh-{ident}"',1)[1].split('</article>',1)[0]
+            self.assertIn(f'assets/images/varieties/{ident}.webp',card)
+        self.assertEqual(micro.count('class="variety-photo"'),8)
+    def test_microgreens_banner_photo_and_edges(self):
+        page=Page(); page.feed((self.dist/'microgreens.html').read_text(encoding='utf-8'))
+        image=next(a for t,a in page.tags if t=='img' and a.get('src')=='assets/images/microgreens-banner.webp')
+        self.assertEqual((image['width'],image['height']),('1090','1233'))
+        self.assertEqual(image['fetchpriority'],'high')
+        self.assertTrue(image['alt'])
+        self.assertNotIn('assets/images/microgreens-banner.webp',self.html)
+        self.assertIn('assets/images/hero.webp',self.html)
+        css=(self.dist/'assets/style.css').read_text(encoding='utf-8')
+        self.assertRegex(css,r'\.micro-hero-visual\{[^}]*border-radius:0 0 110px 0')
+        self.assertRegex(css,r'\.micro-hero-visual\{[^}]*border-radius:0 0 80px 0')
+        self.assertRegex(css,r'\.micro-hero-refined\{[^}]*background:var\(--forest\)')
+        self.assertRegex(css,r'\.micro-hero-copy \.eyebrow\{[^}]*color:var\(--lime\)')
+        self.assertRegex(css,r'\.hero-visual\{[^}]*border-radius:24px 24px 125px 24px')
+        self.assertIn('.micro-hero-visual>img{object-position:center 70%}',css)
     def test_no_external_runtime_dependencies(self):
-        for t,a in self.page.tags:
-            if t in {'script','img','link'}: self.assertFalse(a.get('src',a.get('href','')).startswith(('http:','https:','//')))
+        for file in self.dist.glob('*.html'):
+            page=Page(); page.feed(file.read_text(encoding='utf-8'))
+            for t,a in page.tags:
+                if t in {'script','img','link'}: self.assertFalse(a.get('src',a.get('href','')).startswith(('http:','https:','//')))
         self.assertNotRegex((self.dist/'assets/style.css').read_text(),r'@import|https?://')
 if __name__=='__main__': unittest.main()

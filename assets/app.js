@@ -18,6 +18,7 @@ filters.forEach(button => button.addEventListener('click', () => {
   document.querySelector('#filter-status').textContent = `${count.toLocaleString('fa-IR')} محصول نمایش داده شد.`;
 }));
 const form = document.querySelector('#contact-form');
+if (form) {
 const fields = document.querySelector('#contact-fields');
 const status = document.querySelector('#form-status');
 fields.disabled = false;
@@ -57,5 +58,5 @@ form.addEventListener('submit', async event => {
 });
 document.querySelectorAll('[data-contact-topic]').forEach(a => a.addEventListener('click', () => {
   form.elements.topic.value = a.dataset.contactTopic;
-  if(a.dataset.product && !form.elements.message.value.trim()) form.elements.message.value = `سلام، لطفاً درباره ${a.dataset.product} اطلاعات بیشتری در اختیارم قرار دهید.\n`;
 }));
+}
