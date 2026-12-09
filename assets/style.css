@@ -55,3 +55,6 @@ html:not(.js) .filters,html:not(.js) .menu-toggle{display:none}
  .micro-hero-visual{order:1;aspect-ratio:1.15;border-radius:0 0 80px 0}
 }
 @media(max-width:390px){.micro-hero-refined .actions{display:grid;grid-template-columns:1fr;gap:10px}.micro-hero-refined .actions .button{width:100%}}
+
+/* Six navigation items need a little more room on existing pages. */
+@media(min-width:741px) and (max-width:1200px){.nav-wrap{gap:16px}.nav-wrap nav{gap:13px;font-size:12px}.nav-wrap .nav-cta{padding-inline:10px;white-space:nowrap}}

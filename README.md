@@ -75,3 +75,18 @@ Seven homepage product families (28 named variants across the five other food fa
 ## v0.1.5 variety photography
 
 Eight owner-supplied photographs in `assets/images/varieties/` are used for fresh microgreens. The backgrounds are harmonized to warm ivory and the photographs are cropped/resized to 720 × 720 WebP. The original plant imagery is retained, subject to normal resizing and background-mask edge blending. The fresh microgreens homepage card opens `microgreens.html` without a fragment. No new runtime or build dependencies. Verify permission to publish the supplied photographs before deployment.
+
+## Rostan Kitchen — آشپزخانه رُستن
+
+`make preview` builds all three pages. Open `http://127.0.0.1:8000/kitchen.html`.
+
+- Edit `content/kitchen.json` to maintain the 21 recipes, ingredient quantities, base servings, categories and seasonal tags. Variety IDs must match `content/site.json`.
+- `templates/kitchen.html`, `assets/kitchen.css` and `assets/kitchen.js` contain the page, scoped design and progressive enhancement. `scripts/kitchen.py` generates recipe cards and pairing links. No new runtime dependencies.
+- Packaging links can use `kitchen.html?green=beet#recipes` or `kitchen.html#recipe-pomegranate` (replace the IDs as appropriate). A recipe-specific fragment opens that recipe automatically when JavaScript is available.
+- The 12 WebP culinary images in `assets/images/kitchen/` are AI-generated illustrations, not photographs of actual prepared Rostan dishes. Recipes without a dedicated dish illustration display an existing variety image, labelled as an ingredient.
+- Before public release, validate the recipe quantities and preparation times in the kitchen, confirm product-specific raw/cooked handling, allergens and storage with Rostan, and review the illustrative imagery. The general health wording in the kitchen introduction is not a product-specific nutritional claim.
+- `make test` includes kitchen structure, local assets, variety coverage, ingredient quantities and recipe-removal checks.
+
+### Kitchen refinement
+
+Three recipes removed; Caprese replaced with a tuna and basil microgreen wrap. Recipe cards now include owner-supplied variety photos. The earlier dish illustrations remain; generation of replacements was blocked, and the tuna recipe currently uses the labelled basil ingredient photograph. The three plating images use equal-sized square frames. The product-level soy allergen and preparation guidance remains.

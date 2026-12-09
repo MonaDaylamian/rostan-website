@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import re
+from kitchen import kitchen_tokens
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -73,12 +74,14 @@ def build():
     common = {'TAGLINE':esc(data['tagline'])}
     home = render('index.html', {**common,'PRODUCTS':product_cards(data['products']),'FORM_ENABLED':str(form_enabled).lower(),'FORM_DISABLED':'' if form_enabled else ' disabled'})
     micro = render('microgreens.html', {**common,'FRESH_VARIETIES':variety_cards(data['microgreens']),'POWDER_VARIETIES':variety_cards(data['powders'],powder=True)})
+    kitchen = render('kitchen.html', {**common, **kitchen_tokens(ROOT, data)})
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir()
     shutil.copytree(ROOT/'assets',DIST/'assets')
     (DIST/'index.html').write_text(home,encoding='utf-8')
     (DIST/'microgreens.html').write_text(micro,encoding='utf-8')
+    (DIST/'kitchen.html').write_text(kitchen,encoding='utf-8')
     (DIST/'.nojekyll').touch()
-    print(f'Built {DIST} (2 pages, {len(data["products"])} product groups)')
+    print(f'Built {DIST} (3 pages, {len(data["products"])} product groups)')
 
 if __name__ == '__main__': build()

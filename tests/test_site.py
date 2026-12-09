@@ -104,7 +104,7 @@ class SiteTests(unittest.TestCase):
         self.assertLess(self.html.index('id="contact-title"'),self.html.index('id="contact-form"'))
     def test_public_artifacts(self):
         self.assertNotRegex(self.html,r'@@[A-Z_]+@@')
-        self.assertEqual({p.name for p in self.dist.iterdir()},{'index.html','microgreens.html','assets','.nojekyll'})
+        self.assertEqual({p.name for p in self.dist.iterdir()},{'index.html','microgreens.html','kitchen.html','assets','.nojekyll'})
         self.assertTrue(all(p.suffix in {'.html','.css','.js','.webp','.svg',''} for p in self.dist.rglob('*') if p.is_file()))
         self.assertTrue((self.dist/'assets/images/microgreens-banner.webp').is_file())
     def test_expanded_catalogue_and_copy(self):

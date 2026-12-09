@@ -1,0 +1,843 @@
+{
+  "recipes": [
+    {
+      "id": "flatbread",
+      "name": "نان، پنیر و میکروگرین",
+      "category": "breakfast",
+      "varieties": [
+        "sunflower",
+        "basil",
+        "radish"
+      ],
+      "minutes": 5,
+      "servings": 2,
+      "photo": "flatbread",
+      "season": "nowruz",
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "تکه",
+          "name": "نان سنگک"
+        },
+        {
+          "quantity": 100,
+          "unit": "گرم",
+          "name": "پنیر سفید"
+        },
+        {
+          "quantity": 30,
+          "unit": "گرم",
+          "name": "گردو"
+        },
+        {
+          "quantity": 20,
+          "unit": "گرم",
+          "name": "میکروگرین ترکیبی"
+        }
+      ],
+      "method": "پنیر را روی نان قرار دهید. گردو و میکروگرین آماده مصرف را اضافه کنید.",
+      "plating": "برگ‌ها را در کنار گردو و پنیر سفید بچینید."
+    },
+    {
+      "id": "toast",
+      "name": "تست آووکادو و تخم‌مرغ",
+      "category": "breakfast",
+      "varieties": [
+        "sunflower",
+        "radish"
+      ],
+      "minutes": 10,
+      "servings": 2,
+      "photo": "toast",
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "برش",
+          "name": "نان تست"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "آووکادو"
+        },
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "تخم‌مرغ"
+        },
+        {
+          "quantity": 20,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "آب‌لیمو"
+        }
+      ],
+      "method": "آووکادو را با آب‌لیمو له کنید و روی نان بمالید. تخم‌مرغ را کامل بپزید و همراه میکروگرین سرو کنید.",
+      "plating": "ترکیب برگ‌های سبز و ارغوانی روی آووکادو."
+    },
+    {
+      "id": "omelette",
+      "name": "املت گوجه و ریحان",
+      "category": "breakfast",
+      "varieties": [
+        "basil",
+        "radish"
+      ],
+      "minutes": 15,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 3,
+          "unit": "عدد",
+          "name": "تخم‌مرغ"
+        },
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "گوجه‌فرنگی"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "روغن"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "گوجه خردشده را تفت دهید، تخم‌مرغ را اضافه کنید و تا پخت کامل بپزید. هنگام سرو برگ‌ها را اضافه کنید.",
+      "plating": "چند برگ ریحان روی املت و کنار نان."
+    },
+    {
+      "id": "breakfast-bowl",
+      "name": "کاسه صبحانه با ماست و خیار",
+      "category": "breakfast",
+      "varieties": [
+        "sunflower",
+        "cilantro"
+      ],
+      "minutes": 10,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 200,
+          "unit": "گرم",
+          "name": "ماست چکیده"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "خیار"
+        },
+        {
+          "quantity": 30,
+          "unit": "گرم",
+          "name": "گردو"
+        },
+        {
+          "quantity": 20,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "خیار را خرد کنید و با ماست و گردو ترکیب کنید. برگ‌ها را روی کاسه بریزید.",
+      "plating": "با رنگ سبز و مغز گردو کاسه را تزئین کنید."
+    },
+    {
+      "id": "shirazi",
+      "name": "سالاد شیرازی رُستن",
+      "category": "salad",
+      "varieties": [
+        "beet",
+        "radish"
+      ],
+      "minutes": 10,
+      "servings": 2,
+      "photo": "shirazi",
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "خیار"
+        },
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "گوجه‌فرنگی"
+        },
+        {
+          "quantity": 0.5,
+          "unit": "عدد",
+          "name": "پیاز قرمز"
+        },
+        {
+          "quantity": 2,
+          "unit": "قاشق غذاخوری",
+          "name": "آبغوره"
+        },
+        {
+          "quantity": 20,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "خیار، گوجه و پیاز را ریز خرد کنید. با آبغوره و نمک مخلوط کنید؛ برگ‌ها را پیش از سرو اضافه کنید.",
+      "plating": "چند ساقه ارغوانی روی سالاد."
+    },
+    {
+      "id": "pomegranate",
+      "name": "سالاد انار و گردو",
+      "category": "salad",
+      "varieties": [
+        "beet",
+        "pea"
+      ],
+      "minutes": 15,
+      "servings": 2,
+      "photo": "pomegranate",
+      "season": "yalda",
+      "ingredients": [
+        {
+          "quantity": 100,
+          "unit": "گرم",
+          "name": "دانه انار"
+        },
+        {
+          "quantity": 50,
+          "unit": "گرم",
+          "name": "پنیر سفید"
+        },
+        {
+          "quantity": 30,
+          "unit": "گرم",
+          "name": "گردو"
+        },
+        {
+          "quantity": 40,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "روغن زیتون"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "آب‌لیمو"
+        }
+      ],
+      "method": "مواد را در بشقاب مخلوط کنید. روغن زیتون و آب‌لیمو را درست پیش از سرو اضافه کنید.",
+      "plating": "انار و برگ‌های چغندر را در مرکز ظرف قرار دهید."
+    },
+    {
+      "id": "mixed-salad",
+      "name": "سالاد ترد میکروگرین",
+      "category": "salad",
+      "varieties": [
+        "sunflower",
+        "broccoli",
+        "pea"
+      ],
+      "minutes": 10,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 60,
+          "unit": "گرم",
+          "name": "میکروگرین ترکیبی"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "خیار"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "هویج"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "روغن زیتون"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "آب‌لیمو"
+        }
+      ],
+      "method": "خیار و هویج را خرد کنید، با برگ‌ها و چاشنی مخلوط کنید.",
+      "plating": "برگ‌های درشت‌تر را برای ایجاد حجم روی سالاد بگذارید."
+    },
+    {
+      "id": "pumpkin",
+      "name": "سوپ کدو حلوایی",
+      "category": "hot",
+      "varieties": [
+        "pea",
+        "cilantro"
+      ],
+      "minutes": 30,
+      "servings": 2,
+      "photo": "pumpkin",
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 400,
+          "unit": "گرم",
+          "name": "کدو حلوایی"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "پیاز"
+        },
+        {
+          "quantity": 500,
+          "unit": "میلی‌لیتر",
+          "name": "آب سبزیجات"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "روغن"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "پیاز را تفت دهید، کدو و آب سبزیجات را اضافه کنید و تا نرم شدن بپزید. پوره کنید؛ برگ‌های آماده مصرف را هنگام سرو اضافه کنید.",
+      "plating": "رنگ سبز روی زمینه نارنجی سوپ."
+    },
+    {
+      "id": "salmon",
+      "name": "ماهی گریل‌شده با لیمو",
+      "category": "hot",
+      "varieties": [
+        "cilantro",
+        "pea"
+      ],
+      "minutes": 25,
+      "servings": 2,
+      "photo": "salmon",
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 300,
+          "unit": "گرم",
+          "name": "فیله ماهی"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "لیمو"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "روغن زیتون"
+        },
+        {
+          "quantity": 20,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "ماهی را با روغن و لیمو مزه‌دار کنید و تا پخت کامل گریل کنید. با میکروگرین سرو کنید.",
+      "plating": "ساقه‌های نخودفرنگی را روی ماهی بچینید."
+    },
+    {
+      "id": "kashk",
+      "name": "کشک بادمجان با گشنیز",
+      "category": "persian",
+      "varieties": [
+        "cilantro",
+        "beet"
+      ],
+      "minutes": 40,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "بادمجان"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "پیاز"
+        },
+        {
+          "quantity": 3,
+          "unit": "قاشق غذاخوری",
+          "name": "کشک پاستوریزه"
+        },
+        {
+          "quantity": 20,
+          "unit": "گرم",
+          "name": "گردو"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "بادمجان و پیاز را کاملاً بپزید، له کنید و کشک را اضافه کنید. با گردو و میکروگرین سرو کنید.",
+      "plating": "برگ‌های رنگی را کنار گردو و کشک بگذارید."
+    },
+    {
+      "id": "rice",
+      "name": "پلو زعفرانی و مرغ",
+      "category": "persian",
+      "varieties": [
+        "sunflower",
+        "pea"
+      ],
+      "minutes": 40,
+      "servings": 2,
+      "photo": "rice",
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 150,
+          "unit": "گرم",
+          "name": "برنج خشک"
+        },
+        {
+          "quantity": 300,
+          "unit": "گرم",
+          "name": "مرغ"
+        },
+        {
+          "quantity": 2,
+          "unit": "قاشق غذاخوری",
+          "name": "زعفران دم‌کرده"
+        },
+        {
+          "quantity": 20,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "برنج را بپزید. مرغ مزه‌دارشده با زعفران را تا پخت کامل گریل کنید. همراه برگ‌ها سرو کنید.",
+      "plating": "روی برنج یا کنار مرغ دسته‌ای کوچک از برگ‌ها قرار دهید."
+    },
+    {
+      "id": "kebab",
+      "name": "کباب تابه‌ای با تربچه",
+      "category": "persian",
+      "varieties": [
+        "radish",
+        "cilantro"
+      ],
+      "minutes": 30,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 300,
+          "unit": "گرم",
+          "name": "گوشت چرخ‌کرده"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "پیاز"
+        },
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "گوجه‌فرنگی"
+        },
+        {
+          "quantity": 20,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "گوشت و پیاز آب‌گرفته را مخلوط کنید و در تابه تا پخت کامل بپزید. با گوجه و برگ‌ها سرو کنید.",
+      "plating": "تربچه جوان در کنار گوجه کبابی."
+    },
+    {
+      "id": "wrap",
+      "name": "رپ حمص و سبزیجات",
+      "category": "snack",
+      "varieties": [
+        "sunflower",
+        "broccoli",
+        "radish"
+      ],
+      "minutes": 10,
+      "servings": 2,
+      "photo": "wrap",
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "نان رپ"
+        },
+        {
+          "quantity": 100,
+          "unit": "گرم",
+          "name": "حمص"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "خیار"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "فلفل دلمه‌ای"
+        },
+        {
+          "quantity": 30,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "حمص را روی نان بمالید، سبزیجات و برگ‌ها را اضافه کنید و نان را بپیچید.",
+      "plating": "رپ را مورب برش دهید تا لایه‌های رنگی دیده شوند."
+    },
+    {
+      "id": "tuna-wrap",
+      "name": "رپ تن ماهی و میکروگرین ریحان",
+      "category": "snack",
+      "varieties": [
+        "basil"
+      ],
+      "minutes": 15,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "نان ترتیلا یا لواش"
+        },
+        {
+          "quantity": 160,
+          "unit": "گرم",
+          "name": "تن ماهی آماده مصرف و آبکش‌شده"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین ریحان"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "خیار کوچک"
+        },
+        {
+          "quantity": 2,
+          "unit": "قاشق غذاخوری",
+          "name": "ماست چکیده"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "آب‌لیمو"
+        }
+      ],
+      "method": "تن ماهی را مطابق دستور روی قوطی آماده و آبکش کنید. با ماست و آب‌لیمو مخلوط کنید. خیار را خلالی برش بزنید و روی نان همراه مخلوط تن ماهی قرار دهید. میکروگرین ریحان را اضافه کنید، نان را محکم بپیچید و از وسط برش بزنید.",
+      "plating": "دو نیمه رپ را کنار هم قرار دهید تا ترکیب مواد دیده شود؛ چند برگ جوان ریحان کنار برش‌ها بگذارید."
+    },
+    {
+      "id": "chicken-sandwich",
+      "name": "ساندویچ مرغ و میکروگرین",
+      "category": "snack",
+      "varieties": [
+        "sunflower",
+        "radish"
+      ],
+      "minutes": 10,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "نان ساندویچ"
+        },
+        {
+          "quantity": 150,
+          "unit": "گرم",
+          "name": "مرغ کاملاً پخته"
+        },
+        {
+          "quantity": 2,
+          "unit": "قاشق غذاخوری",
+          "name": "ماست"
+        },
+        {
+          "quantity": 25,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "مرغ پخته را با ماست مخلوط کنید. همراه برگ‌ها در نان قرار دهید.",
+      "plating": "برگ‌ها را در لبه ساندویچ نمایان کنید."
+    },
+    {
+      "id": "canape",
+      "name": "کاناپه حمص و میکروگرین",
+      "category": "snack",
+      "varieties": [
+        "beet",
+        "radish"
+      ],
+      "minutes": 10,
+      "servings": 4,
+      "photo": "canape",
+      "season": "yalda",
+      "ingredients": [
+        {
+          "quantity": 8,
+          "unit": "عدد",
+          "name": "کراکر"
+        },
+        {
+          "quantity": 150,
+          "unit": "گرم",
+          "name": "حمص"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "خیار"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "حمص را روی کراکر بگذارید و با خیار و چند برگ تزئین کنید. بلافاصله سرو کنید.",
+      "plating": "روی هر لقمه چند ساقه ارغوانی."
+    },
+    {
+      "id": "cheese-bites",
+      "name": "لقمه پنیر و گردو",
+      "category": "snack",
+      "varieties": [
+        "basil",
+        "beet"
+      ],
+      "minutes": 10,
+      "servings": 4,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 8,
+          "unit": "عدد",
+          "name": "کراکر"
+        },
+        {
+          "quantity": 100,
+          "unit": "گرم",
+          "name": "پنیر سفید"
+        },
+        {
+          "quantity": 30,
+          "unit": "گرم",
+          "name": "گردو"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "پنیر و گردو را روی کراکر قرار دهید و با برگ‌ها سرو کنید.",
+      "plating": "از رنگ‌های سبز و قرمز به صورت متناوب استفاده کنید."
+    },
+    {
+      "id": "pesto",
+      "name": "پستوی سبز رُستن",
+      "category": "sauce",
+      "varieties": [
+        "basil",
+        "sunflower"
+      ],
+      "minutes": 10,
+      "servings": 4,
+      "photo": "pesto",
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 30,
+          "unit": "گرم",
+          "name": "ریحان تازه"
+        },
+        {
+          "quantity": 25,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        },
+        {
+          "quantity": 25,
+          "unit": "گرم",
+          "name": "مغز آفتابگردان"
+        },
+        {
+          "quantity": 1,
+          "unit": "حبه",
+          "name": "سیر"
+        },
+        {
+          "quantity": 4,
+          "unit": "قاشق غذاخوری",
+          "name": "روغن زیتون"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "آب‌لیمو"
+        }
+      ],
+      "method": "مواد را در غذاساز مخلوط کنید. تازه با نان یا پاستا سرو کنید.",
+      "plating": "چند برگ و مغز آفتابگردان روی سس."
+    },
+    {
+      "id": "yogurt-dip",
+      "name": "دیپ ماست و گشنیز",
+      "category": "sauce",
+      "varieties": [
+        "cilantro",
+        "beet"
+      ],
+      "minutes": 5,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 200,
+          "unit": "گرم",
+          "name": "ماست چکیده"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق چای‌خوری",
+          "name": "آب‌لیمو"
+        }
+      ],
+      "method": "گشنیز را خرد و با ماست و آب‌لیمو مخلوط کنید. چغندر را روی آن بچینید.",
+      "plating": "ساقه‌های ارغوانی روی ماست سفید."
+    },
+    {
+      "id": "smoothie",
+      "name": "اسموتی سبز سیب",
+      "category": "drink",
+      "varieties": [
+        "broccoli",
+        "pea"
+      ],
+      "minutes": 5,
+      "servings": 2,
+      "photo": "smoothie",
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "سیب سبز"
+        },
+        {
+          "quantity": 1,
+          "unit": "عدد",
+          "name": "خیار"
+        },
+        {
+          "quantity": 200,
+          "unit": "میلی‌لیتر",
+          "name": "آب سرد"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        },
+        {
+          "quantity": 1,
+          "unit": "قاشق غذاخوری",
+          "name": "آب‌لیمو"
+        }
+      ],
+      "method": "مواد را با گونه‌های مناسب مصرف خام در مخلوط‌کن یکدست کنید و فوری بنوشید.",
+      "plating": "با برش خیار تزئین کنید."
+    },
+    {
+      "id": "lime-smoothie",
+      "name": "اسموتی خیار و لیمو",
+      "category": "drink",
+      "varieties": [
+        "pea",
+        "basil"
+      ],
+      "minutes": 5,
+      "servings": 2,
+      "photo": null,
+      "season": null,
+      "ingredients": [
+        {
+          "quantity": 2,
+          "unit": "عدد",
+          "name": "خیار"
+        },
+        {
+          "quantity": 200,
+          "unit": "میلی‌لیتر",
+          "name": "آب سرد"
+        },
+        {
+          "quantity": 2,
+          "unit": "قاشق غذاخوری",
+          "name": "آب‌لیمو"
+        },
+        {
+          "quantity": 15,
+          "unit": "گرم",
+          "name": "میکروگرین"
+        }
+      ],
+      "method": "مواد را با گونه‌های مناسب مصرف خام مخلوط کنید و بلافاصله سرو کنید.",
+      "plating": "یک برش لیمو کنار لیوان."
+    }
+  ]
+}
